@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Illa Phani Durga Kumar — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF2F6;
+    --panel:#FFFFFF;
+    --ink:#101826;
+    --ink-soft:#4A5568;
+    --line:#D7DEE6;
+    --accent:#0E9AAE;
+    --accent-dim:#0E9AAE22;
+    --amber:#E2A63B;
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent); color:#fff;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  /* subtle grid texture */
+  .bg-grid{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background:rgba(238,242,246,.82);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1040px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; letter-spacing:.5px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-dim);}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:13px; color:var(--ink-soft);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--accent);}
+  .navlinks span{color:var(--amber);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 64px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow .bar{width:28px; height:1px; background:var(--accent);}
+
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(40px, 6.4vw, 76px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    max-width:820px;
+  }
+  h1 .accent-word{color:var(--accent);}
+
+  .role-line{
+    font-family:var(--display); font-weight:500; font-size:clamp(18px,2.4vw,24px);
+    color:var(--ink-soft); margin-top:18px; max-width:640px;
+  }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:14px; margin-top:34px;
+  }
+  .meta-chip{
+    font-family:var(--mono); font-size:12.5px; color:var(--ink);
+    border:1px solid var(--line); background:var(--panel);
+    padding:8px 14px; border-radius:100px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .meta-chip svg{width:13px; height:13px; opacity:.65;}
+
+  .hero-cta{margin-top:38px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:13px 24px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px -8px rgba(16,24,38,.5);}
+  .btn-outline{border:1px solid var(--line); background:var(--panel);}
+  .btn-outline:hover{transform:translateY(-2px); border-color:var(--accent); color:var(--accent);}
+
+  /* ---------- SCAN CARD (signature element) ---------- */
+  .scan-card{
+    margin-top:56px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:14px;
+    padding:22px 26px;
+    max-width:560px;
+    position:relative;
+    overflow:hidden;
+  }
+  .scan-card::before{
+    content:"";
+    position:absolute; left:0; top:0; width:100%; height:2px;
+    background:linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scan 2.6s ease-in-out infinite;
+  }
+  @keyframes scan{
+    0%{ top:0; opacity:0; }
+    8%{ opacity:1;}
+    50%{ top:100%; opacity:1;}
+    58%{ opacity:0;}
+    100%{ top:100%; opacity:0;}
+  }
+  .scan-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:var(--mono); font-size:12.5px; padding:7px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .scan-row:last-child{border-bottom:none;}
+  .scan-label{color:var(--ink-soft);}
+  .scan-value{color:var(--ink); font-weight:500;}
+  .scan-value.ok{color:var(--accent);}
+  .badge-ok{
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--accent); font-weight:500;
+  }
+  .badge-ok::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:36px;
+  }
+  .section-num{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+  }
+  .section-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(24px,3vw,32px);
+  }
+  .section-rule{flex:1; height:1px; background:var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about-text{
+    font-size:17px; color:var(--ink-soft); max-width:720px;
+  }
+  .about-text strong{color:var(--ink); font-weight:600;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp-card{
+    border:1px solid var(--line); background:var(--panel); border-radius:12px;
+    padding:28px 30px;
+  }
+  .xp-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:6px;}
+  .xp-role{font-family:var(--display); font-weight:600; font-size:19px;}
+  .xp-date{font-family:var(--mono); font-size:12.5px; color:var(--accent); white-space:nowrap;}
+  .xp-org{color:var(--ink-soft); font-size:14px; margin-bottom:18px;}
+  .xp-list{list-style:none;}
+  .xp-list li{
+    position:relative; padding-left:22px; margin-bottom:11px; font-size:15px; color:var(--ink);
+  }
+  .xp-list li::before{
+    content:"›"; position:absolute; left:0; color:var(--accent); font-family:var(--mono); font-weight:700;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .proj-card{
+    border:1px solid var(--line); background:var(--panel); border-radius:12px;
+    padding:26px; display:flex; flex-direction:column; height:100%;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .proj-card:hover{transform:translateY(-4px); box-shadow:0 16px 32px -18px rgba(16,24,38,.28); border-color:var(--accent);}
+  .proj-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+  .proj-title{font-family:var(--display); font-weight:600; font-size:18px;}
+  .proj-date{font-family:var(--mono); font-size:11px; color:var(--ink-soft); white-space:nowrap;}
+  .proj-desc{color:var(--ink-soft); font-size:14.5px; margin-bottom:20px; flex:1;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:11px; color:var(--ink);
+    background:var(--accent-dim); border:1px solid var(--accent); border-radius:6px;
+    padding:4px 9px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .skill-group{border-left:2px solid var(--line); padding-left:16px;}
+  .skill-group h4{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--amber); margin-bottom:12px;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tag{
+    font-size:13.5px; padding:6px 12px; border-radius:100px;
+    background:var(--panel); border:1px solid var(--line);
+  }
+
+  /* ---------- EDUCATION / TIMELINE ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .tl-item{position:relative; padding-bottom:30px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-28px; top:4px; width:11px; height:11px; border-radius:50%;
+    background:var(--panel); border:2px solid var(--accent);
+  }
+  .tl-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;}
+  .tl-title{font-family:var(--display); font-weight:600; font-size:16.5px;}
+  .tl-date{font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+  .tl-sub{color:var(--ink-soft); font-size:14px; margin-top:2px;}
+  .tl-score{font-family:var(--mono); font-size:12px; color:var(--accent); margin-top:4px;}
+
+  /* ---------- ACHIEVEMENT / CERT ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .info-card{
+    border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:26px;
+  }
+  .info-card h4{font-family:var(--display); font-size:16.5px; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .info-card p{color:var(--ink-soft); font-size:14px;}
+  .info-card .cert-meta{font-family:var(--mono); font-size:11.5px; color:var(--accent); margin-bottom:8px;}
+
+  /* ---------- LANGUAGES / HOBBIES ---------- */
+  .lang-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .lang-name{font-size:14.5px; font-weight:500;}
+  .dots{display:flex; gap:5px;}
+  .dot-pip{width:8px; height:8px; border-radius:50%; background:var(--line);}
+  .dot-pip.filled{background:var(--accent);}
+  .hobby-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .hobby-chip{
+    font-size:13.5px; padding:8px 14px; border-radius:100px; background:var(--panel); border:1px solid var(--line);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-card{
+    border:1px solid var(--line); background:var(--ink); color:#fff; border-radius:16px;
+    padding:52px 44px; text-align:center;
+  }
+  .contact-card h2{font-family:var(--display); font-size:clamp(26px,4vw,38px); margin-bottom:14px;}
+  .contact-card p{color:#B9C2CE; max-width:480px; margin:0 auto 30px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .contact-links .btn-primary{background:var(--accent);}
+  .contact-links .btn-outline{border-color:#334155; color:#fff; background:transparent;}
+  .contact-links .btn-outline:hover{border-color:var(--accent); color:var(--accent);}
+
+  footer{padding:40px 0 60px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+
+  @media (max-width:760px){
+    .navlinks{display:none;}
+    .proj-grid, .skills-grid, .two-col{grid-template-columns:1fr;}
+    .contact-card{padding:36px 22px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .scan-card::before{animation:none; display:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span> IPDK<span style="color:var(--ink-soft)">.dev</span></div>
+    <div class="navlinks">
+      <a href="#about">01 / About</a>
+      <a href="#experience">02 / Experience</a>
+      <a href="#projects">03 / Projects</a>
+      <a href="#skills">04 / Skills</a>
+      <a href="#education">05 / Education</a>
+      <a href="#contact">06 / Contact</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="eyebrow"><span class="bar"></span> OPEN TO OPPORTUNITIES · RAJAHMUNDRY, INDIA</div>
+    <h1>Illa Phani Durga Kumar builds <span class="accent-word">systems that detect, verify, and stream.</span></h1>
+    <div class="role-line">Aspiring software developer working across AI/ML, the MERN stack, and applied computer vision.</div>
+
+    <div class="hero-meta">
+      <span class="meta-chip">📍 Rajahmundry, Andhra Pradesh</span>
+      <span class="meta-chip">✉️ phaniilla24@gmail.com</span>
+      <span class="meta-chip">📞 +91 96181 67541</span>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="mailto:phaniilla24@gmail.com">Send an email →</a>
+      <a class="btn btn-outline" href="#projects">View projects</a>
+      <a class="btn btn-outline" href="#" id="linkedin-link">LinkedIn ↗</a>
+    </div>
+
+    <div class="scan-card">
+      <div class="scan-row"><span class="scan-label">CANDIDATE</span><span class="scan-value">Illa Phani Durga Kumar</span></div>
+      <div class="scan-row"><span class="scan-label">STACK</span><span class="scan-value">Java · Python · C · MERN</span></div>
+      <div class="scan-row"><span class="scan-label">FOCUS</span><span class="scan-value">Deep Learning · Full-Stack</span></div>
+      <div class="scan-row"><span class="scan-label">STATUS</span><span class="scan-value badge-ok">VERIFIED — AVAILABLE FOR HIRE</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head"><span class="section-num">01</span><h2 class="section-title">About</h2><div class="section-rule"></div></div>
+    <p class="about-text">
+      <strong>Enthusiastic entry-level developer</strong> equipped with practical experience in Java, Python, C, and the MERN stack.
+      Phani has contributed to the creation of deep learning models and full-stack applications, demonstrating strong debugging and
+      problem-solving capability along the way. Currently completing an MCA, he's ready to support impactful software projects through
+      diligent coding and collaborative effort.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head"><span class="section-num">02</span><h2 class="section-title">Experience</h2><div class="section-rule"></div></div>
+    <div class="xp-card">
+      <div class="xp-top">
+        <span class="xp-role">AI and ML using Python and MERN</span>
+        <span class="xp-date">FEB 2026 — MAY 2026 · 4 MOS</span>
+      </div>
+      <div class="xp-org">Rajamahendravaram, India</div>
+      <ul class="xp-list">
+        <li>Developed and deployed advanced AI/ML models for predictive analytics using Python, improving forecast accuracy by 25%.</li>
+        <li>Engineered robust backend systems with Node.js and Express.js, handling over 100,000 daily API requests.</li>
+        <li>Designed and implemented responsive frontend interfaces using React and Redux, enhancing user engagement by 15%.</li>
+        <li>Integrated various third-party APIs to expand service capabilities, reducing development time by 20%.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head"><span class="section-num">03</span><h2 class="section-title">Projects</h2><div class="section-rule"></div></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-title">AI Media Detector</span>
+          <span class="proj-date">FEB — MAY 2026</span>
+        </div>
+        <p class="proj-desc">A multi-modal ensemble deep learning engine that detects AI-generated deepfakes and structural anomalies across media types — combining computer vision with audio analysis for high-accuracy, cross-format detection.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">PyTorch</span>
+          <span class="tag">OpenCV</span><span class="tag">AWS</span><span class="tag">Deep Learning</span>
+          <span class="tag">Ensemble Modeling</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-title">Movie Freaks — OTT Platform</span>
+          <span class="proj-date">OCT — DEC 2025</span>
+        </div>
+        <p class="proj-desc">A scalable MERN-stack OTT video streaming platform with a custom admin CMS, secure user authentication, and real-time watch-history tracking to improve the viewing experience.</p>
+        <div class="tag-row">
+          <span class="tag">MongoDB</span><span class="tag">Express.js</span><span class="tag">React.js</span>
+          <span class="tag">Node.js</span><span class="tag">Vercel</span><span class="tag">Render</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head"><span class="section-num">04</span><h2 class="section-title">Technical Skills</h2><div class="section-rule"></div></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">C</span><span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Web Technologies</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React.js</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Databases</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span><span class="skill-tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Concepts</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Deep Learning</span><span class="skill-tag">Ensemble Modeling</span>
+          <span class="skill-tag">MERN Development</span><span class="skill-tag">Debugging</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Productivity</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">MS Word</span><span class="skill-tag">Excel</span><span class="skill-tag">PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Soft Skills</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Self-Motivated</span><span class="skill-tag">Punctual</span>
+          <span class="skill-tag">Leadership</span><span class="skill-tag">Team Collaboration</span><span class="skill-tag">Analytical Problem-Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head"><span class="section-num">05</span><h2 class="section-title">Education</h2><div class="section-rule"></div></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-top"><span class="tl-title">Master of Computer Applications (MCA)</span><span class="tl-date">JUL 2024 — MAY 2026</span></div>
+        <div class="tl-sub">Aditya Degree and PG College, Adikavi Nannaya University · Rajahmundry</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top"><span class="tl-title">Bachelor of Computer Applications (BCA)</span><span class="tl-date">NOV 2021 — MAY 2024</span></div>
+        <div class="tl-sub">Aditya Degree College, Adikavi Nannaya University · Rajahmundry</div>
+        <div class="tl-score">78 / 100 · 78%</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top"><span class="tl-title">Intermediate (MPC)</span><span class="tl-date">JUL 2019 — JUL 2021</span></div>
+        <div class="tl-sub">Narayana Junior College · Rajahmundry</div>
+        <div class="tl-score">72 / 100 · 72%</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-top"><span class="tl-title">SSC</span><span class="tl-date">MAY 2018 — MAY 2019</span></div>
+        <div class="tl-sub">B.S.S.S.B School · Rajahmundry</div>
+        <div class="tl-score">88 / 100 · 88%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS / CERTS -->
+  <section id="achievements">
+    <div class="section-head"><span class="section-num">06</span><h2 class="section-title">Achievements & Certificates</h2><div class="section-rule"></div></div>
+    <div class="two-col">
+      <div class="info-card">
+        <div class="cert-meta">🏆 BEST IOT PROJECT</div>
+        <h4>Admit — Access Control System</h4>
+        <p>An automated, firmware-driven physical security system using RFID to regulate room or barrier entry. An embedded microcontroller scans unique card UIDs, validates credentials against an internal firmware whitelist, and actuates physical locking mechanisms with synchronous audio-visual feedback.</p>
+      </div>
+      <div class="info-card">
+        <div class="cert-meta">✅ CERTIFICATE · FEB — MAY 2026</div>
+        <h4>AI and ML Using Python</h4>
+        <p>Issued by Adhoc. Applied coursework covering Python-based machine learning and AI model development.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES / HOBBIES -->
+  <section id="misc">
+    <div class="section-head"><span class="section-num">07</span><h2 class="section-title">Languages & Interests</h2><div class="section-rule"></div></div>
+    <div class="two-col">
+      <div class="info-card">
+        <h4 style="margin-bottom:18px;">Languages</h4>
+        <div class="lang-row"><span class="lang-name">English</span><div class="dots" data-level="5"></div></div>
+        <div class="lang-row"><span class="lang-name">Telugu</span><div class="dots" data-level="5"></div></div>
+        <div class="lang-row" style="margin-bottom:0;"><span class="lang-name">Hindi</span><div class="dots" data-level="3"></div></div>
+      </div>
+      <div class="info-card">
+        <h4 style="margin-bottom:18px;">Hobbies</h4>
+        <div class="hobby-row">
+          <span class="hobby-chip">🏏 Playing Cricket</span>
+          <span class="hobby-chip">🎧 Listening to Music</span>
+          <span class="hobby-chip">🎬 Watching Movies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-card">
+      <h2>Let's build something reliable.</h2>
+      <p>Open to entry-level software developer roles across AI/ML and full-stack development. Reach out directly — replies are quick.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:phaniilla24@gmail.com">✉️ phaniilla24@gmail.com</a>
+        <a class="btn btn-outline" href="tel:+919618167541">📞 +91 96181 67541</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>© 2026 Illa Phani Durga Kumar · Built for the web</footer>
+
+<script>
+  // Render language proficiency dots
+  document.querySelectorAll('.dots').forEach(el=>{
+    const level = parseInt(el.dataset.level, 10);
+    for(let i=1;i<=5;i++){
+      const d = document.createElement('span');
+      d.className = 'dot-pip' + (i<=level ? ' filled' : '');
+      el.appendChild(d);
+    }
+  });
+</script>
+
+</body>
+</html>
